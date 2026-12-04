@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "repository": "Manhlc/KeyTone-Releases",
+  "publication": "explicit_only",
+  "channels": {
+    "windows": {"tagPrefix": "windows-v", "assetPattern": "KeyTone-Windows-{version}-x64-Setup.exe", "versionSource": "AssemblyVersion", "installer": "user_confirmed_exe"},
+    "macos": {"tagPrefix": "macos-v", "assetPattern": "KeyTone-macOS-{version}.dmg", "versionSource": "CFBundleShortVersionString", "installer": "user_confirmed_dmg"},
+    "android": {"tagPrefix": "android-v", "assetPattern": "KeyTone-Android-{version}.apk", "versionSource": "versionName_and_versionCode", "installer": "android_package_installer"}
+  },
+  "requirements": ["published_non_prerelease", "exact_platform_tag_and_asset", "github_sha256_digest", "https_github_only", "user_confirmation", "preserve_user_data"],
+  "notes": ["Platform version numbers are independent.", "No app source or signing secrets belong in the public distribution repository.", "Android APK updates require the same applicationId and signing certificate, with a higher versionCode.", "macOS updates must preserve the app identity; signing/notarization are separate release checks."]
+}
